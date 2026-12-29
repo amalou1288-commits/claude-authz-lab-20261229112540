@@ -3,3 +3,5 @@
 Isolated GitHub Actions provenance experiment.
 
 No Anthropic credentials, live secrets, or untrusted code execution.
+
+FORK_PROVENANCE_TEST_00C3
