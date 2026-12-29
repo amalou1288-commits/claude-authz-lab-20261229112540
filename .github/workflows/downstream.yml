@@ -1,0 +1,33 @@
+name: Provenance Downstream
+
+on:
+  workflow_run:
+    workflows: ["Provenance Upstream"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record downstream identities
+        env:
+          ACTOR: ${{ github.actor }}
+          TRIGGER: ${{ github.triggering_actor }}
+          RUN_ACTOR: ${{ github.event.workflow_run.actor.login }}
+          RUN_TRIGGER: ${{ github.event.workflow_run.triggering_actor.login }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_EVENT: ${{ github.event.workflow_run.event }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          printf 'DOWNSTREAM_ACTOR=%s\n' "$ACTOR"
+          printf 'DOWNSTREAM_TRIGGERING_ACTOR=%s\n' "$TRIGGER"
+          printf 'WORKFLOW_RUN_ACTOR=%s\n' "$RUN_ACTOR"
+          printf 'WORKFLOW_RUN_TRIGGER=%s\n' "$RUN_TRIGGER"
+          printf 'HEAD_REPOSITORY=%s\n' "$HEAD_REPO"
+          printf 'HEAD_SHA=%s\n' "$HEAD_SHA"
+          printf 'SOURCE_EVENT=%s\n' "$SOURCE_EVENT"
+          printf 'UPSTREAM_CONCLUSION=%s\n' "$RUN_CONCLUSION"
